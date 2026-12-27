@@ -145,13 +145,13 @@ html {
 }
 
 /* ==========================================================================
-   SECTION 01 — PORTFOLIO (3 Interactive Case Plates with Hover Animations)
+   SECTION 01 — PORTFOLIO (Compact 2x2 Grid with Corner External-Link Arrow)
    ========================================================================== */
 
 .cases-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 28px);
+  gap: clamp(20px, 2.2vw, 30px);
 }
 
 .case-card {
@@ -159,30 +159,22 @@ html {
   display: flex;
   flex-direction: column;
   background: var(--surface-white);
-  border-radius: 20px;
+  border-radius: 18px;
   border: 1px solid rgba(17, 17, 19, 0.08);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 10px 34px rgba(17, 17, 19, 0.04);
+  box-shadow: 0 8px 28px rgba(17, 17, 19, 0.035);
   transition:
-    transform 0.5s var(--ease-expo),
-    border-color 0.4s ease,
-    box-shadow 0.5s var(--ease-expo);
+    transform 0.48s var(--ease-expo),
+    border-color 0.35s ease,
+    box-shadow 0.48s var(--ease-expo);
 }
 
 .case-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   border-color: rgba(168, 21, 56, 0.34);
-  box-shadow: 0 24px 56px rgba(168, 21, 56, 0.1), 0 8px 24px rgba(17, 17, 19, 0.06);
-}
-
-/* Featured first case spans full width in an asymmetric split */
-.case-card--featured {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  align-items: stretch;
+  box-shadow: 0 22px 50px rgba(168, 21, 56, 0.1), 0 8px 20px rgba(17, 17, 19, 0.05);
 }
 
 .case-media {
@@ -192,34 +184,28 @@ html {
   background: #eceae5;
 }
 
-.case-card--featured .case-media {
-  aspect-ratio: auto;
-  min-height: 400px;
-}
-
 .case-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.8s var(--ease-expo), filter 0.6s ease;
+  transition: transform 0.78s var(--ease-expo);
 }
 
 .case-card:hover .case-media img {
-  transform: scale(1.055);
+  transform: scale(1.05);
 }
 
-/* Subtle glossy hover veil + floating cherry view pill */
 .case-media-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(12, 10, 13, 0) 45%, rgba(12, 10, 13, 0.38) 100%);
+  background: linear-gradient(180deg, rgba(12, 10, 13, 0) 48%, rgba(12, 10, 13, 0.34) 100%);
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.4s ease;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  padding: 20px;
+  padding: 18px;
 }
 
 .case-card:hover .case-media-overlay {
@@ -230,16 +216,16 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: var(--cherry);
   color: var(--surface-white);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transform: translateY(10px) scale(0.95);
-  transition: transform 0.45s var(--ease-expo);
-  box-shadow: 0 12px 28px rgba(168, 21, 56, 0.42);
+  transform: translateY(8px) scale(0.96);
+  transition: transform 0.42s var(--ease-expo);
+  box-shadow: 0 10px 24px rgba(168, 21, 56, 0.4);
 }
 
 .case-card:hover .case-hover-pill {
@@ -248,9 +234,9 @@ html {
 
 .case-index-badge {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 6px 11px;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
@@ -264,46 +250,24 @@ html {
 }
 
 .case-body {
-  padding: clamp(22px, 2.6vw, 34px);
+  padding: 20px 24px 22px;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.case-head-row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  flex: 1;
-}
-
-.case-top {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.case-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.case-tag {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--bg-light);
-  color: var(--ink-muted-dark);
-  font-size: 11.5px;
-  font-weight: 500;
-}
-
-.case-tag--cherry {
-  background: rgba(168, 21, 56, 0.09);
-  color: var(--cherry);
-  font-weight: 600;
+  gap: 14px;
 }
 
 .case-title {
-  font-size: clamp(21px, 2vw, 29px);
+  font-size: clamp(19px, 1.55vw, 23px);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.028em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--ink-dark);
   transition: color 0.3s ease;
 }
@@ -312,108 +276,55 @@ html {
   color: var(--cherry);
 }
 
-.case-summary {
-  font-size: 14.5px;
-  line-height: 1.56;
-  color: var(--ink-muted-dark);
-}
-
-.case-deliverables {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(17, 17, 19, 0.07);
-  font-size: 12.5px;
-  color: var(--ink-dark);
-  font-weight: 500;
-}
-
-.case-deliverables span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.case-deliverables span::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--cherry);
-}
-
-.case-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 16px;
-  border-top: 1px solid rgba(17, 17, 19, 0.08);
-  gap: 12px;
-}
-
-.case-link-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-dark);
-  transition: color 0.3s ease;
-}
-
-.case-card:hover .case-link-label {
-  color: var(--cherry);
-}
-
-.case-link-arrow {
+.case-ext-arrow {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: var(--bg-light);
-  color: var(--ink-dark);
+  border-radius: 8px;
+  background: rgba(168, 21, 56, 0.07);
+  color: var(--cherry);
   display: grid;
   place-items: center;
-  transition: background 0.35s ease, color 0.35s ease, transform 0.4s var(--ease-expo);
+  flex-shrink: 0;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.38s var(--ease-expo);
 }
 
-.case-card:hover .case-link-arrow {
+.case-card:hover .case-ext-arrow {
   background: var(--cherry);
   color: var(--surface-white);
   transform: translate(2px, -2px);
 }
 
-.case-placeholder-note {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+.case-summary {
+  font-size: 14px;
+  line-height: 1.52;
   color: var(--ink-muted-dark);
-  opacity: 0.78;
 }
 
 /* ==========================================================================
-   SECTION 02 — PROCESS (8 Exact КП Stages on Contrasting Charcoal Canvas)
+   SECTION 02 — PROCESS (Larger, Strictly Top-Aligned 8 КП Stages)
    ========================================================================== */
 
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
   overflow: hidden;
 }
 
 .step-card {
   position: relative;
-  padding: clamp(24px, 2.5vw, 34px) clamp(20px, 2vw, 28px);
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.015);
+  padding: clamp(28px, 2.8vw, 38px) clamp(22px, 2.2vw, 30px);
+  border-right: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.018);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
-  min-height: 224px;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 28px;
+  min-height: 268px;
   transition: background 0.4s ease;
 }
 
@@ -431,7 +342,7 @@ html {
 }
 
 .step-card:hover {
-  background: rgba(168, 21, 56, 0.11);
+  background: rgba(168, 21, 56, 0.12);
 }
 
 .step-card:hover::after {
@@ -446,7 +357,7 @@ html {
 
 .step-num {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--cherry-soft);
   letter-spacing: 0.06em;
@@ -454,172 +365,209 @@ html {
 
 .step-phase {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(250, 249, 247, 0.36);
+  color: rgba(250, 249, 247, 0.38);
 }
 
 .step-content {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .step-title {
-  font-size: 18px;
+  font-size: clamp(19px, 1.45vw, 22px);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   letter-spacing: -0.02em;
   color: var(--surface-white);
+  min-height: 2.48em;
 }
 
 .step-text {
-  font-size: 13.5px;
-  line-height: 1.52;
-  color: rgba(250, 249, 247, 0.64);
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: rgba(250, 249, 247, 0.68);
 }
 
 /* ==========================================================================
-   SECTION 03 — PRICING & FORMATS (4 Service Cards with Visual Examples)
+   SECTION 03 — PRICING & FORMATS (Editorial 3-Column Rows Inspired by Fuel)
+   Giant Index (01–04) | Crisp Visual Preview | Title, Description, Meta & CTA
    ========================================================================== */
 
-.pricing-list {
+.pricing-rows {
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
-.price-card {
+.pricing-rail-marks {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(22px, 3vw, 44px);
-  background: var(--surface-white);
-  border-radius: 22px;
-  border: 1px solid rgba(17, 17, 19, 0.08);
-  padding: clamp(22px, 2.8vw, 36px);
+  grid-template-columns: 150px 1fr 1fr 1fr;
+  align-items: center;
+  padding-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(17, 17, 19, 0.34);
+  user-select: none;
+}
+
+.pricing-rail-marks span:nth-child(2) { justify-self: start; }
+.pricing-rail-marks span:nth-child(3) { justify-self: center; }
+.pricing-rail-marks span:nth-child(4) { justify-self: end; }
+
+.format-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(92px, 11vw, 156px) minmax(240px, 370px) minmax(0, 1fr);
   align-items: stretch;
-  box-shadow: 0 10px 32px rgba(17, 17, 19, 0.035);
-  transition:
-    transform 0.45s var(--ease-expo),
-    border-color 0.35s ease,
-    box-shadow 0.45s var(--ease-expo);
+  gap: clamp(24px, 3.6vw, 56px);
+  padding: clamp(28px, 3.4vw, 44px) clamp(14px, 2vw, 26px);
+  border-top: 1px solid rgba(17, 17, 19, 0.12);
+  border-radius: 14px;
+  transition: background 0.4s ease, border-color 0.35s ease;
 }
 
-.price-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(168, 21, 56, 0.3);
-  box-shadow: 0 22px 52px rgba(168, 21, 56, 0.08), 0 8px 20px rgba(17, 17, 19, 0.05);
+.format-row:last-child {
+  border-bottom: 1px solid rgba(17, 17, 19, 0.12);
 }
 
-.price-info {
+.format-row:hover {
+  background: var(--surface-white);
+  border-top-color: rgba(168, 21, 56, 0.25);
+  box-shadow: 0 18px 46px rgba(17, 17, 19, 0.05);
+}
+
+.format-num {
+  font-family: var(--font-body);
+  font-size: clamp(46px, 5.4vw, 82px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--ink-dark);
+  align-self: start;
+  padding-top: 4px;
+  transition: color 0.35s ease, transform 0.45s var(--ease-expo);
+}
+
+.format-row:hover .format-num {
+  color: var(--cherry);
+  transform: translateX(4px);
+}
+
+.format-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #e9e6e0;
+  align-self: center;
+  box-shadow: 0 10px 26px rgba(17, 17, 19, 0.07);
+}
+
+.format-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s var(--ease-expo);
+}
+
+.format-row:hover .format-media img {
+  transform: scale(1.055);
+}
+
+.format-info {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 18px;
+  padding: 2px 0;
 }
 
-.price-header {
+.format-head {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.price-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.price-idx {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--cherry);
-}
-
-.price-pill {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--bg-light);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-dark);
-}
-
-.price-pill--term {
-  color: var(--ink-muted-dark);
-  font-weight: 500;
-}
-
-.price-title {
-  font-size: clamp(24px, 2.4vw, 34px);
+.format-title {
+  font-size: clamp(22px, 2.15vw, 32px);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
   color: var(--ink-dark);
 }
 
-.price-desc {
-  font-size: 15px;
-  line-height: 1.56;
-  color: var(--ink-muted-dark);
-  max-width: 540px;
-}
-
-.price-includes {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px 18px;
-  padding: 16px 0;
-  border-top: 1px solid rgba(17, 17, 19, 0.08);
-  border-bottom: 1px solid rgba(17, 17, 19, 0.08);
-}
-
-.price-includes li {
-  display: flex;
+.format-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 13.5px;
-  color: var(--ink-dark);
-  font-weight: 500;
-}
-
-.price-includes li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cherry);
+  font-weight: 600;
+  color: var(--cherry);
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(168, 21, 56, 0.4);
+  padding-bottom: 2px;
+  white-space: nowrap;
   flex-shrink: 0;
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-.price-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.format-link svg {
+  transition: transform 0.35s var(--ease-expo);
 }
 
-.price-value-group {
+.format-link:hover {
+  color: var(--cherry-bright);
+  border-color: var(--cherry-bright);
+}
+
+.format-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.format-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
 }
 
-.price-amount {
-  font-size: clamp(22px, 2.1vw, 30px);
+.format-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.format-desc {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--ink-muted-dark);
+  max-width: 520px;
+}
+
+.format-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(17, 17, 19, 0.08);
+}
+
+.format-price {
+  font-size: clamp(20px, 1.8vw, 26px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink-dark);
 }
 
-.price-term {
+.format-term {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-muted-dark);
 }
 
@@ -659,42 +607,6 @@ html {
   background: var(--surface-white);
   color: var(--cherry);
   transform: translate(1.5px, -1.5px);
-}
-
-.price-visual {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--bg-light);
-  min-height: 270px;
-}
-
-.price-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.75s var(--ease-expo);
-}
-
-.price-card:hover .price-visual img {
-  transform: scale(1.045);
-}
-
-.price-visual-caption {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(14, 14, 17, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--surface-white);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -1159,20 +1071,16 @@ html {
   .cases-grid {
     grid-template-columns: 1fr;
   }
-  .case-card--featured {
+  .pricing-rail-marks {
+    display: none;
+  }
+  .format-row {
     grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 26px 14px;
   }
-  .case-card--featured .case-media {
-    min-height: 260px;
-    aspect-ratio: 16 / 10;
-  }
-  .price-card {
-    grid-template-columns: 1fr;
-  }
-  .price-visual {
-    order: -1;
-    min-height: 220px;
-    aspect-ratio: 16 / 10;
+  .format-media {
+    max-width: 100%;
   }
   .faq-layout {
     grid-template-columns: 1fr;
@@ -1191,10 +1099,15 @@ html {
   }
   .step-card {
     min-height: auto;
-    gap: 16px;
+    gap: 18px;
   }
-  .price-includes {
-    grid-template-columns: 1fr;
+  .step-title {
+    min-height: auto;
+  }
+  .format-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
   .socials-grid {
     grid-template-columns: 1fr;
