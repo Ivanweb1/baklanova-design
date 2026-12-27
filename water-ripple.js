@@ -330,9 +330,9 @@
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
         this.imgRatio = img.naturalWidth / img.naturalHeight || 16 / 9;
         this.ready = true;
-        // Gentle opening water ripple on reveal (in the open burgundy backdrop left of laptop)
+        // Gentle opening water ripple on reveal (in the open burgundy margin left of laptop)
         setTimeout(() => {
-          this.addDrop(0.2, 0.48, 0.036, 0.14);
+          this.addDrop(0.08, 0.46, 0.032, 0.12);
         }, 280);
       } catch (err) {
         // If file:// CORS blocks external file, retry using embedded data URI if available

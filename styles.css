@@ -275,7 +275,7 @@ body {
   align-items: flex-start;
   justify-content: flex-start;
   gap: clamp(28px, 4.2vw, 64px);
-  padding: clamp(28px, 5.5vh, 68px) var(--pad-x) 0;
+  padding: clamp(16px, 2.6vh, 34px) var(--pad-x) 0;
   pointer-events: none;
 }
 
@@ -357,15 +357,15 @@ body {
   transform: rotate(180deg);
 }
 
-/* Upper-left compact editorial note sitting cleanly over the dark burgundy backdrop */
+/* Upper-left compact editorial note sitting cleanly above the shifted MacBook */
 .hero-top-note {
-  max-width: 320px;
+  max-width: 410px;
   text-align: left;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding-top: 4px;
+  gap: 6px;
+  padding-top: 2px;
   pointer-events: auto;
 }
 
