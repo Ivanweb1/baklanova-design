@@ -277,21 +277,17 @@ html {
 }
 
 .case-ext-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(168, 21, 56, 0.07);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--cherry);
-  display: grid;
-  place-items: center;
   flex-shrink: 0;
-  transition: background 0.3s ease, color 0.3s ease, transform 0.38s var(--ease-expo);
+  transition: color 0.3s ease, transform 0.38s var(--ease-expo);
 }
 
 .case-card:hover .case-ext-arrow {
-  background: var(--cherry);
-  color: var(--surface-white);
-  transform: translate(2px, -2px);
+  color: var(--cherry-bright);
+  transform: translate(3px, -3px);
 }
 
 .case-summary {
@@ -384,7 +380,6 @@ html {
   line-height: 1.24;
   letter-spacing: -0.02em;
   color: var(--surface-white);
-  min-height: 2.48em;
 }
 
 .step-text {
@@ -446,14 +441,14 @@ html {
   font-weight: 700;
   line-height: 0.88;
   letter-spacing: -0.045em;
-  color: var(--ink-dark);
+  color: rgba(17, 17, 19, 0.16);
   align-self: start;
   padding-top: 4px;
   transition: color 0.35s ease, transform 0.45s var(--ease-expo);
 }
 
 .format-row:hover .format-num {
-  color: var(--cherry);
+  color: rgba(168, 21, 56, 0.58);
   transform: translateX(4px);
 }
 

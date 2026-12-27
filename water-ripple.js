@@ -207,10 +207,12 @@
             res.y = (uv.y - 0.5) * scale + 0.5;
           } else {
             float scale = u_canvasRatio / u_imgRatio;
-            // Bias slightly toward the designer & laptop on narrow portrait viewports
-            float focalX = mix(0.62, 0.5, smoothstep(0.45, 1.15, u_canvasRatio));
+            float focalX = mix(0.56, 0.5, smoothstep(0.45, 1.15, u_canvasRatio));
             res.x = (uv.x - 0.5) * scale + focalX;
           }
+          // Gently shift composition slightly right on desktop for golden-ratio balance
+          float deskShift = smoothstep(0.95, 1.35, u_canvasRatio) * 0.085;
+          res.x -= deskShift;
           // Flip Y for standard image orientation
           res.y = 1.0 - res.y;
           return res;
@@ -230,6 +232,7 @@
           vec2 offset = grad * u_refraction;
 
           vec2 baseUV = coverUV(v_uv);
+          float rawX = baseUV.x;
           vec2 uvR = clamp(baseUV + offset * (1.0 + u_chromatic * 14.0), 0.002, 0.998);
           vec2 uvG = clamp(baseUV + offset, 0.002, 0.998);
           vec2 uvB = clamp(baseUV + offset * (1.0 - u_chromatic * 14.0), 0.002, 0.998);
@@ -239,6 +242,12 @@
             col.r = texture2D(u_image, uvR).r;
             col.g = texture2D(u_image, uvG).g;
             col.b = texture2D(u_image, uvB).b;
+
+            // Seamless atmospheric cherry-charcoal extension on the shifted left edge
+            float leftBlend = smoothstep(-0.02, 0.13, rawX);
+            float cherryGlow = exp(-pow((v_uv.y - 0.44) * 3.1, 2.0));
+            vec3 extBg = mix(vec3(0.035, 0.024, 0.03), vec3(0.28, 0.035, 0.075), cherryGlow * 0.85);
+            col = mix(extBg, col, leftBlend);
           } else {
             // Elegant cherry-charcoal placeholder gradient while loading
             float g = smoothstep(0.0, 1.0, length(v_uv - vec2(0.28, 0.45)));
